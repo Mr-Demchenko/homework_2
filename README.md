@@ -1,3 +1,11 @@
-# Homework 2
+# Homework 2: E-commerce
 
-Репозиторий для выполнения домашнего задания 2.
+Ядро интернет-магазина с сущностями товаров и категорий.
+
+## Запуск
+
+```bash
+poetry install
+poetry run python main.py
+poetry run pytest
+```
