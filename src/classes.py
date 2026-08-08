@@ -5,8 +5,31 @@ class Product:
     def __init__(self, name: str, description: str, price: float, quantity: int):
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
+
+    @property
+    def price(self) -> float:
+        """Возвращает цену товара."""
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float) -> None:
+        """Изменяет цену, если новое значение положительное."""
+        if new_price > 0:
+            self.__price = new_price
+        else:
+            print("Цена не должна быть нулевая или отрицательная")
+
+    @classmethod
+    def new_product(cls, product_data: dict) -> "Product":
+        """Создаёт товар из словаря с его характеристиками."""
+        return cls(
+            product_data["name"],
+            product_data["description"],
+            product_data["price"],
+            product_data["quantity"],
+        )
 
 
 class Category:
@@ -16,10 +39,24 @@ class Category:
     def __init__(self, name: str, description: str, products: list[Product]):
         self.name = name
         self.description = description
-        self.products = products
+        self.__products = products
 
         Category.category_count += 1
-        Category.product_count += len(self.products)
+        Category.product_count += len(self.__products)
+
+    def add_product(self, product: Product) -> None:
+        """Добавляет товар в категорию и обновляет общий счётчик."""
+        self.__products.append(product)
+        Category.product_count += 1
+
+    @property
+    def products(self) -> str:
+        """Возвращает товары категории в формате для вывода."""
+        return "".join(
+            f"{product.name}, {product.price} руб. "
+            f"Остаток: {product.quantity} шт.\n"
+            for product in self.__products
+        )
 
 
 def load_category_from_json(file_name: str) -> list[Category]:
