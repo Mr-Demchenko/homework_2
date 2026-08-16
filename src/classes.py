@@ -8,6 +8,14 @@ class Product:
         self.__price = price
         self.quantity = quantity
 
+    def __str__(self) -> str:
+        """Возвращает товар в формате для отображения."""
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: "Product") -> float:
+        """Возвращает общую стоимость товаров на складе."""
+        return self.price * self.quantity + other.price * other.quantity
+
     @property
     def price(self) -> float:
         """Возвращает цену товара."""
@@ -52,11 +60,12 @@ class Category:
     @property
     def products(self) -> str:
         """Возвращает товары категории в формате для вывода."""
-        return "".join(
-            f"{product.name}, {product.price} руб. "
-            f"Остаток: {product.quantity} шт.\n"
-            for product in self.__products
-        )
+        return "".join(f"{product}\n" for product in self.__products)
+
+    def __str__(self) -> str:
+        """Возвращает категорию и общее количество товаров на складе."""
+        total_quantity = sum(product.quantity for product in self.__products)
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
 
 
 def load_category_from_json(file_name: str) -> list[Category]:

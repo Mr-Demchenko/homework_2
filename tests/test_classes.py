@@ -26,6 +26,19 @@ def test_product_initialization():
     assert product.quantity == 10
 
 
+def test_product_string_representation():
+    product = Product("Мышь", "Беспроводная мышь", 25.99, 50)
+
+    assert str(product) == "Мышь, 25.99 руб. Остаток: 50 шт."
+
+
+def test_product_addition():
+    first_product = Product("Мышь", "Беспроводная мышь", 100, 10)
+    second_product = Product("Клавиатура", "Механическая клавиатура", 200, 2)
+
+    assert first_product + second_product == 1400
+
+
 def test_category_initialization(products):
     category = Category("Периферия", "Компьютерная периферия", products)
 
@@ -35,6 +48,12 @@ def test_category_initialization(products):
         "Мышь, 25.99 руб. Остаток: 50 шт.\n"
         "Клавиатура, 89.99 руб. Остаток: 30 шт.\n"
     )
+
+
+def test_category_string_representation(products):
+    category = Category("Периферия", "Компьютерная периферия", products)
+
+    assert str(category) == "Периферия, количество продуктов: 80 шт."
 
 
 def test_category_count(products):
