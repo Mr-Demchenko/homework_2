@@ -14,6 +14,8 @@ class Product:
 
     def __add__(self, other: "Product") -> float:
         """Возвращает общую стоимость товаров на складе."""
+        if type(self) is not type(other):
+            raise TypeError("Можно складывать только товары одного класса")
         return self.price * self.quantity + other.price * other.quantity
 
     @property
@@ -40,6 +42,42 @@ class Product:
         )
 
 
+class Smartphone(Product):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ):
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ):
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
+
+
 class Category:
     category_count = 0
     product_count = 0
@@ -54,6 +92,8 @@ class Category:
 
     def add_product(self, product: Product) -> None:
         """Добавляет товар в категорию и обновляет общий счётчик."""
+        if not isinstance(product, Product):
+            raise TypeError("В категорию можно добавить только объект Product")
         self.__products.append(product)
         Category.product_count += 1
 

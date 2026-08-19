@@ -1,6 +1,6 @@
 import pytest
 
-from src.classes import Category, Product, load_category_from_json
+from src.classes import Category, LawnGrass, Product, Smartphone, load_category_from_json
 
 
 @pytest.fixture(autouse=True)
@@ -37,6 +37,67 @@ def test_product_addition():
     second_product = Product("Клавиатура", "Механическая клавиатура", 200, 2)
 
     assert first_product + second_product == 1400
+
+
+def test_product_addition_with_different_types_raises_type_error():
+    smartphone = Smartphone(
+        "Samsung Galaxy S23 Ultra",
+        "Флагманский смартфон",
+        180000.0,
+        5,
+        95.5,
+        "S23 Ultra",
+        256,
+        "Серый",
+    )
+    lawn_grass = LawnGrass(
+        "Газонная трава",
+        "Элитная трава для газона",
+        500.0,
+        20,
+        "Россия",
+        "7 дней",
+        "Зелёный",
+    )
+
+    with pytest.raises(TypeError):
+        smartphone + lawn_grass
+
+
+def test_smartphone_initialization():
+    smartphone = Smartphone(
+        "Samsung Galaxy S23 Ultra",
+        "Флагманский смартфон",
+        180000.0,
+        5,
+        95.5,
+        "S23 Ultra",
+        256,
+        "Серый",
+    )
+
+    assert isinstance(smartphone, Product)
+    assert smartphone.efficiency == 95.5
+    assert smartphone.model == "S23 Ultra"
+    assert smartphone.memory == 256
+    assert smartphone.color == "Серый"
+
+
+def test_lawn_grass_initialization():
+    lawn_grass = LawnGrass(
+        "Газонная трава",
+        "Элитная трава для газона",
+        500.0,
+        20,
+        "Россия",
+        "7 дней",
+        "Зелёный",
+    )
+
+    assert isinstance(lawn_grass, Product)
+    assert lawn_grass.country == "Россия"
+    assert lawn_grass.germination_period == "7 дней"
+    assert lawn_grass.color == "Зелёный"
 
 
 def test_category_initialization(products):
@@ -78,6 +139,13 @@ def test_add_product(products):
     assert result is None
     assert Category.product_count == 3
     assert category.products.endswith("Монитор, 299.99 руб. Остаток: 15 шт.\n")
+
+
+def test_add_product_rejects_non_product(products):
+    category = Category("Периферия", "Компьютерная периферия", products)
+
+    with pytest.raises(TypeError):
+        category.add_product("Не товар")
 
 
 def test_new_product():
