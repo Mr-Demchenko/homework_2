@@ -1,6 +1,13 @@
 import pytest
 
-from src.classes import Category, LawnGrass, Product, Smartphone, load_category_from_json
+from src.classes import (
+    BaseProduct,
+    Category,
+    LawnGrass,
+    Product,
+    Smartphone,
+    load_category_from_json,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -24,6 +31,19 @@ def test_product_initialization():
     assert product.description == "Мощный ноутбук для работы"
     assert product.price == 1500.50
     assert product.quantity == 10
+
+
+def test_base_product_cannot_be_instantiated():
+    with pytest.raises(TypeError):
+        BaseProduct("Товар", "Описание", 100, 1)
+
+
+def test_product_logging_mixin(capsys):
+    Product("Продукт1", "Описание продукта", 1200, 10)
+
+    assert capsys.readouterr().out == (
+        "Product('Продукт1', 'Описание продукта', 1200, 10)\n"
+    )
 
 
 def test_product_string_representation():
@@ -165,6 +185,7 @@ def test_new_product():
 
 def test_product_price_setter(capsys):
     product = Product("Ноутбук", "Мощный ноутбук для работы", 1500.50, 10)
+    capsys.readouterr()
 
     product.price = 1200
     assert product.price == 1200

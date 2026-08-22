@@ -1,12 +1,33 @@
 import json
+from abc import ABC, abstractmethod
 
 
-class Product:
+class BaseProduct(ABC):
+    @abstractmethod
+    def __init__(self, *args, **kwargs):
+        """Инициализирует общий набор свойств товара."""
+
+
+class ProductLoggingMixin:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        print(repr(self))
+
+
+class Product(ProductLoggingMixin, BaseProduct):
     def __init__(self, name: str, description: str, price: float, quantity: int):
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
+
+    def __repr__(self) -> str:
+        """Возвращает параметры, с которыми создан товар."""
+        return (
+            f"{self.__class__.__name__}({self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r})"
+        )
 
     def __str__(self) -> str:
         """Возвращает товар в формате для отображения."""
