@@ -16,6 +16,8 @@ class ProductLoggingMixin:
 
 class Product(ProductLoggingMixin, BaseProduct):
     def __init__(self, name: str, description: str, price: float, quantity: int):
+        if quantity == 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         self.name = name
         self.description = description
         self.__price = price
@@ -127,6 +129,15 @@ class Category:
         """Возвращает категорию и общее количество товаров на складе."""
         total_quantity = sum(product.quantity for product in self.__products)
         return f"{self.name}, количество продуктов: {total_quantity} шт."
+
+    def middle_price(self) -> float:
+        """Возвращает среднюю цену товаров или ноль для пустой категории."""
+        try:
+            return sum(product.price for product in self.__products) / len(
+                self.__products
+            )
+        except ZeroDivisionError:
+            return 0
 
 
 def load_category_from_json(file_name: str) -> list[Category]:

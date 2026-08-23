@@ -33,6 +33,13 @@ def test_product_initialization():
     assert product.quantity == 10
 
 
+def test_product_with_zero_quantity_raises_value_error():
+    with pytest.raises(
+        ValueError, match="Товар с нулевым количеством не может быть добавлен"
+    ):
+        Product("Бракованный товар", "Неверное количество", 1000.0, 0)
+
+
 def test_base_product_cannot_be_instantiated():
     with pytest.raises(TypeError):
         BaseProduct("Товар", "Описание", 100, 1)
@@ -135,6 +142,18 @@ def test_category_string_representation(products):
     category = Category("Периферия", "Компьютерная периферия", products)
 
     assert str(category) == "Периферия, количество продуктов: 80 шт."
+
+
+def test_middle_price(products):
+    category = Category("Периферия", "Компьютерная периферия", products)
+
+    assert category.middle_price() == pytest.approx(57.99)
+
+
+def test_middle_price_for_empty_category():
+    category = Category("Пустая категория", "Нет товаров", [])
+
+    assert category.middle_price() == 0
 
 
 def test_category_count(products):
