@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <header class="border-bottom bg-white">
+    <nav class="navbar navbar-expand-lg container">
+      <a class="navbar-brand fw-bold" href="/">Домашка</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/">Главная</a>
+        <a class="nav-link active" href="/contacts">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-4">
+      <section class="col-lg-5">
+        <span class="badge text-bg-success mb-3">Контакты</span>
+        <h1 class="fw-bold">Свяжитесь с нами</h1>
+        <p class="text-secondary">
+          Заполните форму, и сервер примет POST-запрос. Полученные данные будут
+          выведены в консоль.
+        </p>
+        <div class="list-group shadow-sm">
+          <div class="list-group-item">
+            <div class="fw-semibold">Email</div>
+            <div class="text-secondary">hello@example.com</div>
+          </div>
+          <div class="list-group-item">
+            <div class="fw-semibold">Телефон</div>
+            <div class="text-secondary">+7 900 000-00-00</div>
+          </div>
+          <div class="list-group-item">
+            <div class="fw-semibold">Адрес</div>
+            <div class="text-secondary">Калининград, Россия</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-4">Форма обратной связи</h2>
+            <form method="post" action="/contacts">
+              <div class="mb-3">
+                <label class="form-label" for="name">Имя</label>
+                <input class="form-control" id="name" name="name" type="text" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="message">Сообщение</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Отправить</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-top bg-white py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 text-secondary small">
+      <span>Домашняя работа по Bootstrap</span>
+      <span>Content-Type: text/html</span>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
